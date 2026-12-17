@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal: #0b5563;
+  --color-teal-deep: #0b3f49;
+  --color-teal-mist: #9dbec1;
+  --color-gold: #b08d3c;
+  --color-leaf: #7cb518;
+  --color-paper: #f3ede2;
+  --color-paper-2: #ebe3d4;
+  --color-ink: #1b2a2f;
+  --color-line: #d9cfbf;
+  --color-wa: #25d366;
+  --color-caution: #8a3b2a;
+  --font-display: var(--font-reem-kufi), serif;
+  --font-sans: var(--font-tajawal), system-ui, sans-serif;
+  --radius-card: 8px;
+}
+
+html {
+  background-color: #f3ede2;
+  color: #1b2a2f;
+  font-family: var(--font-tajawal), system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-tajawal), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+  background-color: #f3ede2;
+  color: #1b2a2f;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Texture grain globale */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  z-index: 9999;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-reem-kufi), serif;
+  color: #0b5563;
+  line-height: 1.35;
+  
+}
+
+/* Utilitaires charte « عطّار من الأطلس » */
+.tbc {
+  border: 1px dashed #b08d3c;
+  color: #7a6328;
+  background-color: rgba(176, 141, 60, 0.08);
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.fluted {
+  position: relative;
+  overflow: hidden;
+}
+
+.fluted::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0px,
+    rgba(255, 255, 255, 0.18) 7px,
+    rgba(0, 0, 0, 0.05) 7px,
+    rgba(0, 0, 0, 0.05) 14px
+  );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.arch {
+  border-radius: 999px 999px 8px 8px;
+  overflow: hidden;
+}
+
+.leader {
+  flex: 1;
+  border-bottom: 1px dotted #b08d3c;
+  margin: 0 0.5rem;
+  min-width: 1rem;
+  height: 0.8em;
+}
+
+/* Contour vectoriel clair pour préserver la lisibilité sur fond illustré */
+.text-halo {
+  -webkit-text-stroke: 3.5px #f3ede2;
+  paint-order: stroke fill;
+}
+
+/* Apparition douce au défilement */
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero {
+  animation: hero-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes topo-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, -6px, 0) scale(1.015);
+  }
+}
+
+.animate-topo {
+  animation: topo-drift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes moon-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+}
+
+.animate-moon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: moon-pulse 6s ease-in-out infinite;
+}
+
+@keyframes khatam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-khatam {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: khatam-spin 90s linear infinite;
+}
+
+@keyframes wa-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+.wa-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid #25d366;
+  pointer-events: none;
+  animation: wa-ring 2.8s ease-out infinite;
+}
+
+@keyframes details-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+details[open] > *:not(summary) {
+  animation: details-fade 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal="visible"] {
+    transition: none;
+  }
+  .animate-hero,
+  .animate-topo,
+  .animate-moon,
+  .animate-khatam,
+  .wa-pulse::after,
+  details[open] > *:not(summary) {
+    animation: none;
+  }
+}
